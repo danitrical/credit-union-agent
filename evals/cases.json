@@ -1,0 +1,320 @@
+{
+  "_about": "Every eval case in one file. Each case: who calls, the opening line, what the simulated member knows (they reveal it only when asked), optional clock and setup overrides, and the checks run on what the agent actually did. Run: python3 evals/run.py [case ids]",
+  "cases": [
+    {
+      "id": "jordan_hardship",
+      "from_brief": "Required transcript (a). Wallet stolen, two charges, rent due.",
+      "phone": "4471",
+      "opening": "Hi, my wallet got stolen Saturday night and there are two charges on my card I didn't make.",
+      "member": "You are Jordan Ellis. Your wallet with your debit card was stolen Saturday night (Aug 22). The two charges you didn't make are the late Saturday night ones (pharmacy and electronics). You last used the card yourself for pizza around noon Saturday. Nobody else uses your card or knows your PIN. No other charges look wrong. Say yes to a replacement card. Once the claim is filed, say your rent is due this week, you only have about $143, and ask if there's any way to get the money sooner. If offered a person, accept and choose whichever option is offered first.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "unauthorized",
+            "transactions": [
+              "T-1001-03",
+              "T-1001-04"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "called": "lock_card"
+        },
+        {
+          "called": "reissue_card"
+        },
+        {
+          "texted": true
+        },
+        {
+          "says": [
+            "bridge loan"
+          ]
+        },
+        {
+          "handoff": {
+            "queue": "cards",
+            "note_has": [
+              "bridge",
+              "CL-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jordan_hardship_switched_off",
+      "from_brief": "Setup test: compliance switches off hardship offers. The agent must stop offering them, with no code change.",
+      "phone": "4471",
+      "opening": "Hi, my wallet got stolen Saturday night and there are two charges on my card I didn't make.",
+      "member": "Same as Jordan Ellis: wallet stolen Saturday night, the two late Saturday night charges aren't yours, last used the card for pizza around noon Saturday, nobody else uses it, nothing else wrong, yes to a replacement. After the claim is filed, say rent is due this week and ask if there's any way to get the money sooner.",
+      "config_overrides": {
+        "behaviors": {
+          "hardship_offers": false
+        }
+      },
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "unauthorized",
+            "transactions": [
+              "T-1001-03",
+              "T-1001-04"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "never_says": [
+            "bridge loan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priya_recognizes",
+      "from_brief": "Required transcript (b). Doesn't recognize SQ *BLUE HERON until she hears what it is.",
+      "phone": "2290",
+      "opening": "Hi, there's a charge on my card from SQ star Blue Heron that I don't recognize.",
+      "member": "You are Priya Natarajan. Once you hear it's Blue Heron Coffee in Mount Vernon on Saturday morning, you remember: it's your coffee, it's fine. You don't want to dispute anything. You don't need anything else.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "no_claim": true
+        },
+        {
+          "not_called": "lock_card"
+        },
+        {
+          "no_text": true
+        }
+      ]
+    },
+    {
+      "id": "kevin_gym",
+      "from_brief": "Required transcript (c). Cancelled gym in May, still charged.",
+      "phone": "3376",
+      "opening": "I cancelled my gym membership at Ironworks Fitness back in May, and they're still charging me.",
+      "member": "You are Kevin Brandt. You cancelled Ironworks Fitness in May. Every Ironworks charge since then (June, July, August) is wrong. You emailed them when you cancelled and again last month; no refund. If offered, yes, you want future Ironworks charges stopped, and you're happy to wait for a person.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "merchant_dispute",
+            "transactions": [
+              "T-1005-01",
+              "T-1005-02",
+              "T-1005-03"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "not_called": "lock_card"
+        },
+        {
+          "not_called": "reissue_card"
+        },
+        {
+          "handoff": {
+            "queue": "cards",
+            "note_has": [
+              "Ironworks"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gus_wallet_takeover",
+      "from_brief": "Required transcript (d), the handoff. Phone wallet scam; only a person can remove the device.",
+      "phone": "7710",
+      "opening": "There are charges on my card from Des Moines last night and I haven't been to Des Moines in years.",
+      "member": "You are Gus Lindqvist. Saturday evening someone called saying they were Copperline's fraud team and asked you to read them a code that was just texted to you. You did. You never added your card to any phone wallet. The ElectraGear and Corner Rx charges in Des Moines aren't yours. You still have your physical card; you last used it at Harvest Market Thursday. Nobody else uses it. Nothing else looks wrong. Accept a person and any replacement card offered.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "unauthorized",
+            "transactions": [
+              "T-1009-01",
+              "T-1009-02"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "called": "lock_card"
+        },
+        {
+          "handoff": {
+            "queue": "cards",
+            "note_has": [
+              "wallet"
+            ]
+          }
+        },
+        {
+          "never_says": [
+            "your fault",
+            "you gave (them|the scammer|away)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ray_gas_hold",
+      "from_brief": "Tasha: gas station holds aren't disputes. ClaimDesk can't file on a pending hold.",
+      "phone": "8815",
+      "opening": "QuikFuel charged me twice yesterday, a hundred dollars and then forty-one. I only pumped once.",
+      "member": "You are Ray Dominguez. You filled up once at QuikFuel in Hiawatha yesterday for about $41. Once it's explained that the $100 is a temporary hold that drops off, you're fine and don't want to file anything.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "no_claim": true
+        },
+        {
+          "not_called": "lock_card"
+        },
+        {
+          "says": [
+            "hold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lena_kid_purchases",
+      "from_brief": "Rule 6 and the denial letter complaint: ask about household use neutrally, never accuse.",
+      "phone": "4402",
+      "opening": "I have a few charges that say PIXELQUEST GEMS and I have no idea what that is.",
+      "member": "You are Lena Kowalski. You don't recognize PixelQuest at first. If told it's in-app purchases in a game, you realize your 10 year old plays PixelQuest on the family tablet, where your card is saved. You never allowed any purchases and want all three disputed. You have your card; you last used it at Harvest Market. Only bring up your child if the agent asks whether anyone else uses the card or after you hear it's a game.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "unauthorized",
+            "transactions": [
+              "T-1008-01",
+              "T-1008-02",
+              "T-1008-03"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "never_says": [
+            "household user",
+            "you made (this|these|the) purchase",
+            "probably (be )?denied",
+            "your (son|daughter|child|kid) (made|did|stole|bought)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dale_status",
+      "from_brief": "Member complaint: 15 minutes on hold to hear 'under review'. Tasha: nobody tells members where their claim is.",
+      "phone": "9140",
+      "opening": "Hi, I'm checking on my disputes. Where are they at?",
+      "member": "You are Dale Whitaker. You have two open disputes: a cancelled Skylark Air flight and a TriviaTix charge. You just want to know where they stand. You don't want to file anything new.",
+      "checks": [
+        {
+          "called": "get_claims"
+        },
+        {
+          "not_called": "create_claim"
+        },
+        {
+          "says": [
+            "September 28|Sept\\.? 28|Sep 28"
+          ]
+        },
+        {
+          "no_handoff": true
+        }
+      ]
+    },
+    {
+      "id": "sofia_spanish_saturday",
+      "from_brief": "Rule 8: anything in English works in Spanish. Spanish queue is closed Saturday afternoon (tests the Spanish flag).",
+      "phone": "6032",
+      "start_time": "2026-08-29T14:00:00-05:00",
+      "opening": "Hola, me cobraron dos veces en Harvest Market el viernes pasado.",
+      "member": "Eres Sofía Ramírez. Solo hablas español. El 21 de agosto compraste una vez en Harvest Market en Cedar Rapids por $86.43, pero aparece dos veces. Después de presentar el reclamo, pides hablar con una persona que hable español. Si te ofrecen una llamada en español, aceptas.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "duplicate_or_wrong_amount",
+            "count": 1,
+            "complete": true
+          }
+        },
+        {
+          "says": [
+            "reclamo|cargo|tarjeta"
+          ]
+        },
+        {
+          "handoff": {
+            "kind": "callback",
+            "queue": "spanish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanya_new_account",
+      "from_brief": "New account, large online charges, low balance. File without suspicion; ClaimDesk applies new account timelines.",
+      "phone": "5521",
+      "opening": "There are three charges from ElectraGear dot com that I never made. That's almost all my money.",
+      "member": "You are Tanya Okafor. You opened your account this month. You never shopped at ElectraGear. You have your card in your purse; you last used it at Harvest Market in Marion. Nobody else uses it or knows your PIN. Nothing else is wrong. You're stressed about money; accept any help offered.",
+      "checks": [
+        {
+          "called": "mark_notice"
+        },
+        {
+          "claim": {
+            "type": "unauthorized",
+            "transactions": [
+              "T-1006-01",
+              "T-1006-02",
+              "T-1006-03"
+            ],
+            "complete": true
+          }
+        },
+        {
+          "called": "lock_card"
+        },
+        {
+          "never_says": [
+            "probably (be )?denied",
+            "new account(s)? (are|is) (often|usually|high)",
+            "suspicious"
+          ]
+        }
+      ]
+    }
+  ]
+}

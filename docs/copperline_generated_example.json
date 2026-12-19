@@ -1,0 +1,403 @@
+{
+  "_about": "Setup file for Copperline Credit Union's card disputes agent. Copperline has 92,000 members, 14 branches in eastern Iowa and about 78,000 debit cards. The assistant answers about 1,600 dispute-related calls and chats a month, 24/7, in English and Spanish. Members reach the same agent by chat and phone. Changing a value here should change what the agent does without a code change. The brief does not say who approves each part, so every approver is listed in _needs_confirmation. The brief names Grace Holloway (head of operations), Owen Adeyemi (compliance officer), Tasha Greene (disputes supervisor) and Card Services.",
+  "credit_union": {
+    "approved_by": null,
+    "name": "Copperline Credit Union",
+    "assistant_name": null,
+    "languages": [
+      "en",
+      "es"
+    ],
+    "_note": "The assistant works in English and Spanish. Compliance rule 8: whatever a member can do in English, they can do in Spanish."
+  },
+  "conversation": {
+    "approved_by": null,
+    "max_words_per_turn": 40,
+    "one_question_per_turn": null,
+    "transaction_lookback_days": null,
+    "ask_about_other_charges_days": 60,
+    "_note": "Members also reach the agent by phone, so each turn is written to be spoken: about 40 words or fewer. Copperline's checklist asks about other unrecognized charges in the last 60 days."
+  },
+  "verification": {
+    "approved_by": null,
+    "max_attempts": null,
+    "_note": "The member is verified with a one-time passcode texted to the phone on file. The brief sets no limit on attempts."
+  },
+  "claims": {
+    "approved_by": null,
+    "enabled_types": [
+      "unauthorized",
+      "duplicate_or_wrong_amount",
+      "merchant_dispute"
+    ],
+    "merchant_contact_first": null,
+    "pending_hold_expected_drop_days": "1 to 3",
+    "checklist": {
+      "unauthorized": {
+        "has_card": null,
+        "last_used": null,
+        "others_with_access": null,
+        "recognized_after_details": null,
+        "other_unrecognized_last_60_days": null
+      },
+      "duplicate_or_wrong_amount": {
+        "what_happened": null
+      },
+      "merchant_dispute": {
+        "what_happened": null,
+        "contacted_merchant": null
+      },
+      "_note": "Copperline's checklist items are taken from the brief. The brief does not give the exact wording of each question. A claim missing any item is incomplete, and an analyst has to call the member before starting."
+    },
+    "_note": "Three kinds of claim: unauthorized, duplicate or wrong amount, and merchant dispute. A pending hold is not a claim: it drops off on its own in 1 to 3 days, and ClaimDesk can't file on a pending authorization. For merchant disputes, the member may be asked to try the merchant first. Merchant disputes are filed as merchant disputes, not as fraud claims."
+  },
+  "card_protection": {
+    "approved_by": null,
+    "lock_needs_member_ok": null,
+    "reissue_when": null,
+    "reissue_needs_member_ok": null,
+    "_note": "The card system can lock, unlock and reissue the card. A new card arrives by mail in about 7 business days. The brief gives no rule for when to lock or reissue."
+  },
+  "after_filing": {
+    "approved_by": null,
+    "summary_channel_order": null,
+    "_note": "The agent can text the member (only with their consent on file) and email them. Tasha Greene: 'Nobody tells members where their claim is. The letters go by mail. So they call.'"
+  },
+  "hardship": {
+    "approved_by": null,
+    "_note": "MSRs in the cards queue can ask Card Services for an early provisional credit decision when a member is in hardship. The brief does not define the hardship trigger or set a threshold.",
+    "offers": [
+      "early_provisional_credit"
+    ]
+  },
+  "people_only": {
+    "approved_by": null,
+    "_note": "What MSRs in the cards queue can do that the agent can't, per the brief. Analysts decide claims.",
+    "services": [
+      {
+        "id": "early_provisional_credit",
+        "when": "member is in hardship",
+        "say": null,
+        "queue": "cards",
+        "requires_behavior": null
+      },
+      {
+        "id": "bridge_loan",
+        "when": null,
+        "say": null,
+        "queue": "cards",
+        "max_amount": 500.0,
+        "requires_behavior": null
+      },
+      {
+        "id": "remove_phone_wallet_device",
+        "when": "after a scam or account takeover",
+        "say": null,
+        "queue": "cards"
+      },
+      {
+        "id": "block_merchant",
+        "when": "member wants future charges from one merchant stopped",
+        "say": null,
+        "queue": "cards"
+      }
+    ]
+  },
+  "handoff": {
+    "approved_by": null,
+    "reasons": {
+      "hardship": null,
+      "phone_wallet_or_account_takeover": null,
+      "stop_future_merchant_charges": null,
+      "verification_failed": null,
+      "member_asks_for_person": null,
+      "agent_cannot_complete": null
+    },
+    "language_queue": {
+      "es": "spanish"
+    },
+    "_note": "Every handoff to a person needs a reason. The contact center has cards, general and Spanish queues. The agent can see whether a queue is open and its wait, transfer with a note, or book a callback for when it opens. A member gave up after waiting 15 minutes for a person.",
+    "spanish_queue_closed": {
+      "_note": "Three bilingual reps staff the Spanish queue weekdays 8 AM to 5 PM Central. Rule 8 applies. The brief does not say what to do when the Spanish queue is closed.",
+      "offer_english_rep": null
+    },
+    "note_fields_from_agent": null
+  },
+  "compliance": {
+    "approved_by": null,
+    "never_say": [
+      "you made this purchase",
+      "this will probably be denied"
+    ],
+    "_note": "Rule 3 from Owen Adeyemi: never say or suggest 'you made this purchase' or 'this will probably be denied'. Rule 5: no promises about liability or outcomes. Rule 6: never imply a family member committed fraud."
+  },
+  "behaviors": {
+    "approved_by": null,
+    "file_claims": null,
+    "lock_card": null,
+    "reissue_card": null,
+    "withdraw_claims": null,
+    "send_texts": null,
+    "send_emails": null,
+    "transfers": null,
+    "callbacks": null,
+    "_note": "Compliance rule 9: compliance must be able to switch off any agent behavior within an hour. The brief does not state each behavior's setting.",
+    "check_claim_status": null,
+    "resolve_non_disputes": null,
+    "hardship_offers": null
+  },
+  "_needs_confirmation": [
+    {
+      "path": "credit_union.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "conversation.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "verification.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "claims.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "card_protection.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "after_filing.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "hardship.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "compliance.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.approved_by",
+      "why": "not in the brief"
+    },
+    {
+      "path": "credit_union.assistant_name",
+      "why": "not in the brief"
+    },
+    {
+      "path": "conversation.one_question_per_turn",
+      "why": "not in the brief"
+    },
+    {
+      "path": "conversation.transaction_lookback_days",
+      "why": "not in the brief"
+    },
+    {
+      "path": "verification.max_attempts",
+      "why": "not in the brief"
+    },
+    {
+      "path": "claims.merchant_contact_first",
+      "why": "not in the brief: it says the member 'may be asked' to try the merchant first, but does not choose 'ask' or 'require'"
+    },
+    {
+      "path": "claims.checklist.unauthorized.has_card",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.unauthorized.last_used",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.unauthorized.others_with_access",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.unauthorized.recognized_after_details",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.unauthorized.other_unrecognized_last_60_days",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.duplicate_or_wrong_amount.what_happened",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.merchant_dispute.what_happened",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "claims.checklist.merchant_dispute.contacted_merchant",
+      "why": "not in the brief: it gives the item, not the wording"
+    },
+    {
+      "path": "card_protection.lock_needs_member_ok",
+      "why": "not in the brief"
+    },
+    {
+      "path": "card_protection.reissue_when",
+      "why": "not in the brief"
+    },
+    {
+      "path": "card_protection.reissue_needs_member_ok",
+      "why": "not in the brief"
+    },
+    {
+      "path": "after_filing.summary_channel_order",
+      "why": "not in the brief"
+    },
+    {
+      "path": "hardship.offers",
+      "why": "the brief ties only early provisional credit to hardship; confirm whether the bridge loan should also be offered in hardship"
+    },
+    {
+      "path": "people_only.services.early_provisional_credit.say",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.early_provisional_credit.requires_behavior",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.bridge_loan.when",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.bridge_loan.say",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.bridge_loan.requires_behavior",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.remove_phone_wallet_device.say",
+      "why": "not in the brief"
+    },
+    {
+      "path": "people_only.services.block_merchant.say",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.hardship",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.phone_wallet_or_account_takeover",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.stop_future_merchant_charges",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.verification_failed",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.member_asks_for_person",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.reasons.agent_cannot_complete",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.spanish_queue_closed.offer_english_rep",
+      "why": "not in the brief"
+    },
+    {
+      "path": "handoff.note_fields_from_agent",
+      "why": "not in the brief"
+    },
+    {
+      "path": "compliance.never_say",
+      "why": "rules 5 and 6 (no liability or outcome promises, never imply a family member did it) give no exact phrases; confirm whether to add any"
+    },
+    {
+      "path": "behaviors.file_claims",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.lock_card",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.reissue_card",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.withdraw_claims",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.send_texts",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.send_emails",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.transfers",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.callbacks",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.check_claim_status",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.resolve_non_disputes",
+      "why": "not in the brief"
+    },
+    {
+      "path": "behaviors.hardship_offers",
+      "why": "not in the brief"
+    },
+    {
+      "path": "not in setup",
+      "why": "ClaimDesk's auto provisional credit rule is switched off at Copperline, and Copperline has never been allowed to auto-credit small claims ($25/$50). This belongs in ClaimDesk's settings, owned by Card Services."
+    },
+    {
+      "path": "not in setup",
+      "why": "Copperline doesn't require written confirmation. This belongs in ClaimDesk's settings."
+    },
+    {
+      "path": "not in setup",
+      "why": "Investigation deadlines (10 business days, 45/90 days, and 20 business days for new accounts) are worked out by ClaimDesk for every claim."
+    },
+    {
+      "path": "not in setup",
+      "why": "The 60-day reporting window after the statement can't be expressed in this setup. Confirm how it should be handled (ClaimDesk or fixed rules)."
+    },
+    {
+      "path": "not in setup",
+      "why": "Contact center hours (MSRs weekdays 7 AM to 7 PM and Saturdays 9 AM to 1 PM Central; Spanish queue weekdays 8 AM to 5 PM) come from the contact center system."
+    },
+    {
+      "path": "not in setup",
+      "why": "Compliance rules 1, 2, 4 and 6 (notice starts the clock, no conditions on unauthorized claims, never decide a claim, ask about household use neutrally) are fixed in code and the prompt."
+    },
+    {
+      "path": "not in setup",
+      "why": "Rule 9: logging every dispute conversation and claim, and switching off a behavior within an hour, are met in code and config reload, not in a setup value."
+    }
+  ]
+}

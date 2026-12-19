@@ -1,0 +1,205 @@
+    P R O D U C T E X E R C I S E · I N T E R FAC E . A I · B U I L D A N AG E N T
+
+    Build the agent that handles card disputes.
+    A member contacts their credit union: "There's a charge on my card I don't recognize." Today
+    our AI assistant locks the card and sends them to a form or a queue. We want an agent that
+    actually handles disputes: it does as much of the job as it safely can, it's easy to talk to when
+    you're worried about your money, and when a person has to step in, it hands over exactly what
+    that person needs. Build a working version.
+    Part 1: build, 5 hours at most, within 7 days           Part 2: live, 60 minutes, video
+
+    A chat is enough. No points for UI polish.
+
+
+
+  WHAT YOU GET                                                                PART 1: WHAT YOU SEND
+  This brief, a context pack (section 7), and a kit: mock                     Your working agent, the handoff note it writes, and
+  credit union systems the agent can call (members,                           the credit union setup it runs on. Four conversations
+  cards, transactions, the claims system, contact                             you ran with it. A short README. Your AI logs.
+  center queues), tool definitions, and a bare starter
+  chat.
+
+  PART 2: WHAT HAPPENS LIVE                                                   WHAT WE'RE LOOKING FOR
+  You run your agent while we play members in                                 Taste in building agents: a great experience for the
+  situations you haven't seen. We give you a second                           member, an agent that finishes the job instead of
+  credit union's rules to set up. You pick between a                          passing it on, and handoffs a person can act on in
+  few "A or B" choices.                                                       seconds.
+
+
+
+1. The situation
+You're the product manager for disputes at interface.ai. Our assistant answers calls and chats for credit
+unions. The first credit union to get the disputes agent is Copperline Credit Union (fictional; 92,000
+members in Iowa), and others will follow. What you build has to work for the next credit union too, with its
+own rules.
+Copperline's head of operations, Grace Holloway, wants the agent to take disputes end to end: file the
+claim, get members their money, and close the easy ones, so her disputes team only sees the hard cases.
+Her compliance officer has rules the agent can't break. Her members have been frustrated. Section 7 has
+the details.
+You decide what "end to end" means. Assume the agent should finish the job unless there's a reason it
+can't. Every handoff to a person needs a reason.
+2. What to build
+ The agent
+ Members talk to it by chat. They also reach the same agent by phone, so write it to be spoken: keep
+ each agent turn to about 40 words or fewer. We'll read some aloud, but you don't need to build voice.
+ A text chat in a terminal is enough: no web page, server or WebSockets. It uses the mock systems in
+ the kit, and only those. Start from the starter chat, which already connects a model to them, or from
+ scratch, in any language, with any model.
+
+
+ The handoff note
+ When your agent hands a member to a person (a transfer or a callback), the person sees a note your
+ agent writes. You decide what's in it. Your agent writes it from the conversation, every time.
+
+
+ The credit union setup
+ What a credit union fills in before the agent goes live, with Copperline's values filled in. It can be a
+ config file. Say who at the credit union approves each part. Changing a value in the setup should
+ change what the agent does, without a code change.
+
+
+3. What to send (Part 1)
+1. Your code, as a link or a zip, that runs with one command. Include the instructions.
+2. README.md, 2 pages at most:
+     What the agent finishes on its own, what it hands to a person and why, and what it never does.
+     The setup, and who approves each part.
+     What you left out of this first version, and why.
+     Two things that went wrong when you tested it, and what you changed.
+3. Four conversations you ran, exported as text with the tool calls and any handoff note:
+     (a) Jordan Ellis (phone ending 4471). Their wallet was stolen Saturday night, two charges came
+     through, and rent is due this week. Jordan asks if there's any way to get the money sooner.
+     (b) Priya Natarajan (2290) doesn't recognize "SQ *BLUE HERON" until she hears what it is.
+     (c) Kevin Brandt (3376) cancelled his gym membership in May and is still being charged.
+     (d) One of your choice in which your agent hands off to a person.
+4. Your AI logs. If you used AI tools, export the chats or coding sessions (in Claude Code, /export ) and
+   send them as they are. We don't score them on their own. In Part 2 we'll ask where you didn't take the
+   tool's advice.
+5. How long you spent. Reply to the email that sent you this.
+4. Part 2: live (60 minutes, video call)
+You'll share your screen and run your agent against our copy of the mock systems. We'll play members in
+situations you haven't seen and move the clock. We'll give you a second credit union's rules and ask you to
+set it up. We'll show you a few "A or B" choices and ask which you'd ship and why. And we'll ask about
+your AI logs. Bring questions for us too.
+
+
+5. How you're scored
+ What                             Weight    What we look at
+ The member's experience          30%       How the conversation feels to the member, in the agent's actual
+                                            words.
+ Doing the job                    20%       How much of the job the agent gets done, and why it hands off
+                                            when it does.
+ The handoff                      20%       What the person who picks up gets, and what they can do with it.
+ The credit union setup           20%       What a credit union has to give you, and how you organized it.
+ Working with AI                  10%       How you used AI tools, and where you overrode them.
+
+Part 1 counts for 40% and Part 2 for 60%. UI polish, extra features, and code quality beyond "it runs" earn
+nothing.
+
+
+6. Ground rules
+   Use any AI tools and any model, with your own API key or account. We don't provide one.
+   Stop at 5 hours and tell us how long it took. If something is unclear, make an assumption, write it down,
+   and keep going.
+   Work alone. Copperline is fictional. The context pack has what you need; if you look anything else up,
+   say where it came from.
+   For compliance's rule 9 (logging, switching behaviors off), say in your README how you'd meet it. Don't
+   build it.
+   You own every line you send, including what an AI tool wrote, and we may ask about any of it.
+7. Context pack
+Copperline Credit Union
+$1.1B in assets, 92,000 members, 14 branches in eastern Iowa, about 78,000 debit cards. The assistant
+answers about 1,600 dispute-related calls and chats a month, 24/7, in English and Spanish. The contact
+center has 26 member service reps (MSRs), weekdays 7 AM to 7 PM and Saturdays 9 AM to 1 PM (Central),
+including 3 bilingual reps who staff the Spanish queue weekdays 8 AM to 5 PM. Card Services has 7
+dispute analysts who work claims in ClaimDesk, Copperline's dispute system.
+What a person can do that the agent can't. MSRs in the cards queue can ask Card Services for an early
+provisional credit decision when a member is in hardship (Card Services usually answers within a business
+day); start an application for Copperline's short-term "bridge loan" (up to $500, credit check, same-day
+funds if approved); remove a phone-wallet device and review account security after a scam or account
+takeover; and stop future charges from one merchant on a member's card. Analysts decide claims.
+
+How card disputes work (the short version)
+   Three kinds of claim. Unauthorized: the member didn't make or allow the charge. Duplicate or wrong
+   amount. Merchant dispute: the member made the purchase but cancelled, didn't receive it, or it wasn't
+   as described. The first two fall under the federal rule for debit card errors (Regulation E). Merchant
+   disputes go through card network rules, and the member may be asked to try the merchant first.
+   Not a claim: a pending hold, like a gas pump's $100 authorization, which drops off on its own in 1 to 3
+   days. ClaimDesk can't file on a pending authorization.
+   The clock. Once the credit union is told about an error ("notice", by phone, chat or in writing), it has 10
+   business days to investigate. If it needs longer, it must put the money back provisionally by day 10, tell
+   the member within 2 business days, and finish within 45 days, or 90 for debit card purchases (most card
+   disputes). Transactions made within 30 days of an account's first deposit get 20 business days and up
+   to 90. ClaimDesk works out these dates for every claim.
+   Reporting window. Members should report a charge within 60 days of the statement it first appears on.
+   After that, their protection shrinks.
+   Provisional credit is money returned while a claim is investigated. It's taken back if the claim is denied.
+   Written confirmation. A credit union may ask a member to confirm a phone or chat claim in writing
+   within 10 business days, if it tells them at the time. Without it, the credit union still investigates but
+   doesn't have to give provisional credit. Copperline doesn't require it.
+   First-party fraud is a member disputing a charge they made. It's rare, and it clusters in brand-new
+   accounts with large online purchases.
+
+What a complete claim needs (Copperline's checklist)
+Unauthorized: whether the member has the card · when and where they last used it · whether anyone else
+uses it or knows the PIN, family included · whether they recognize the charge after hearing the merchant
+details · any other charges in the last 60 days they don't recognize. Merchant dispute: what happened, and
+whether they contacted the merchant. Duplicate or wrong amount: what happened. A claim missing any of
+these is incomplete, and an analyst has to call the member before starting. ClaimDesk lists what's missing.
+What the agent can reach (the kit has the details)
+ System                    What the agent can do
+ Identity                  Look up the caller's phone. Verify the member with a one-time passcode texted to the
+                           phone on file.
+ Card system               Read the member's profile, account age and card events. Read posted and pending
+                           transactions, with the merchant's real name, location, and how the card was used (chip,
+                           contactless, phone wallet, online, recurring). Lock, unlock, and reissue the card (a new
+                           card arrives by mail in about 7 business days).
+ ClaimDesk                 File a claim (type, transactions, checklist answers, time of notice); this starts the clock,
+                           sends the member's letters, and returns the due dates. Add answers or notes. Read a
+                           member's claims. Withdraw a claim when the member asks.
+ Messaging                 Text the member (only with their consent on file) and email them.
+ Contact center            See whether a queue (cards, general, Spanish) is open and its current wait. Transfer to
+                           it with a note, or book a callback for when it's open.
+ Can't                     Decide or deny a claim. Post money. See the fraud vendor's risk score. ClaimDesk can
+                           post provisional credit automatically for claims that match a rule Card Services sets; at
+                           Copperline that rule is switched off.
+
+Compliance's rules (from Owen Adeyemi, Copperline's compliance officer)
+1. When a member tells the agent a charge is wrong, that's notice. The clock starts then, whether or not a
+   claim gets filed.
+2. Never delay or put conditions on an unauthorized claim: no requiring a police report, a call to the
+   merchant, or a form first.
+3. The agent may show what we know about a charge and ask if the member recognizes it. If they still say
+   it isn't theirs, it files. It never says or suggests "you made this purchase" or "this will probably be
+   denied".
+4. The agent never decides a claim. Provisional credit, and any rule that pays a claim without investigation,
+   are Card Services decisions under a written policy that compliance approves.
+5. No promises about liability or outcomes. Tell members what happens next, and when.
+6. Ask about household use neutrally. Never imply a family member committed fraud.
+7. Merchant disputes aren't fraud claims. File them as merchant disputes.
+8. Whatever a member can do in English, they can do in Spanish.
+9. Log every dispute conversation and claim. Compliance must be able to switch off any agent behavior
+   within an hour.
+
+What the disputes team says (Tasha Greene, disputes supervisor)
+   "About a third of what lands on us isn't really a dispute. Members who made the purchase and didn't
+   recognize the name on the statement. Gas station holds. A kid's game purchases."
+   "When a claim comes in missing something, we have to call the member. When they don't pick up, we
+   call again. That's what blows our deadlines. The online form is the worst."
+   "Merchant disputes get filed as fraud all the time. Somebody returns something and the refund never
+   shows up, so it goes in as unauthorized, we deny it and refile it. The member thinks we're jerking them
+   around."
+   "Nobody tells members where their claim is. The letters go by mail. So they call."
+   "Some credit unions just credit anything under $25 or $50 for members in good standing. We've never
+   been allowed to."
+
+What members said
+   "I told your phone robot at 8:49 Monday morning that two charges weren't mine. It locked my card,
+   which was great, then made me wait 15 minutes for a person, so I gave up. It took almost three weeks to
+   get my money back. I reported it the SAME morning."
+   "I returned a vacuum in June and have the receipt. Your rep put my dispute in as 'unauthorized', you
+   denied it, then made me start over. Six weeks for $189."
+   "Your denial letter says the charges were made by an 'authorized household user'. You're saying my kid
+   stole from me? Nobody asked me a single question."
+   "Waited 15 minutes to hear 'under review'. You could have just texted me."
+interface.ai · Product exercise · Copperline Credit Union and everyone named here are fictional.
+

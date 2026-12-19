@@ -1,0 +1,165 @@
+{
+  "_about": "Credit union setup for the disputes agent. One file per credit union; the agent re-reads it every turn, so changing a value changes what the agent does without a code change. Every value here is used (tests/test_setup.py checks this). Each section names who approves it. Not here on purpose: ClaimDesk's own settings (auto provisional credit, written confirmation, holidays) are Card Services' and read from ClaimDesk; queue hours and waits come from the contact center; rules that hold at every credit union are fixed in code and the prompt and can't be switched off: notice starts the moment a member says a charge is wrong, no conditions on unauthorized claims, household questions asked neutrally, ask the checklist before filing, record the member's own words, callbacks only to the number on file, never decide a claim or post money, log everything.",
+  "credit_union": {
+    "approved_by": "Head of Operations (Grace Holloway)",
+    "name": "Copperline Credit Union",
+    "assistant_name": "Copperline's virtual assistant",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "_note": "Compliance rule 8: anything a member can do in English works in Spanish."
+  },
+  "conversation": {
+    "approved_by": "Head of Operations (Grace Holloway)",
+    "max_words_per_turn": 40,
+    "one_question_per_turn": true,
+    "transaction_lookback_days": 90,
+    "ask_about_other_charges_days": 60,
+    "_note": "Turns are read aloud on the phone. The agent reviews 90 days of charges itself; the checklist question asks about 60."
+  },
+  "verification": {
+    "approved_by": "Head of Operations (Grace Holloway)",
+    "max_attempts": 3,
+    "_note": "ASSUMPTION (in README): max_attempts. The brief sets no number and no federal rule does; it is the credit union's own security policy. After the last failed try the member goes to a person and sees no account data. Verification is always a one time passcode to the phone on file."
+  },
+  "claims": {
+    "approved_by": "Card Services, with the disputes supervisor (Tasha Greene), and Compliance (Owen Adeyemi)",
+    "enabled_types": [
+      "unauthorized",
+      "duplicate_or_wrong_amount",
+      "merchant_dispute"
+    ],
+    "merchant_contact_first": "ask",
+    "pending_hold_expected_drop_days": "1 to 3",
+    "checklist": {
+      "unauthorized": {
+        "has_card": "Do you still have the card?",
+        "last_used": "When and where did you last use the card yourself?",
+        "others_with_access": "Does anyone else use this card or know the PIN, including family?",
+        "recognized_after_details": "(Read the merchant's real name, place and how the card was used, then ask if they recognize it.)",
+        "other_unrecognized_last_60_days": "Anything else in the last $other_days days you don't recognize?"
+      },
+      "duplicate_or_wrong_amount": {
+        "what_happened": "What should the charge have been?"
+      },
+      "merchant_dispute": {
+        "what_happened": "What happened with the purchase?",
+        "contacted_merchant": "Have you been in touch with the merchant about it?"
+      },
+      "_note": "Card Services owns the order; Compliance owns the wording."
+    },
+    "_note": "enabled_types: claim types this credit union files through the agent; anything else goes to a person. merchant_contact_first: 'ask' records whether they contacted the merchant and files either way; 'require' asks them to try the merchant first (merchant disputes only, never unauthorized). Checklist wording may use $other_days."
+  },
+  "card_protection": {
+    "approved_by": "Card Services",
+    "lock_needs_member_ok": false,
+    "reissue_when": [
+      "card_lost_or_stolen",
+      "card_details_used_without_permission"
+    ],
+    "reissue_needs_member_ok": true,
+    "_note": "Whether the agent locks at all is behaviors.lock_card. lock_needs_member_ok: lock right away (false) or ask first (true). reissue_when: situations where the agent offers a new card. reissue_needs_member_ok: ask before reissuing (it closes the card and breaks autopays)."
+  },
+  "after_filing": {
+    "approved_by": "Head of Operations (Grace Holloway) and Compliance (Owen Adeyemi)",
+    "summary_channel_order": [
+      "text",
+      "email"
+    ],
+    "_note": "Whether summaries go out at all is behaviors.send_texts / send_emails. summary_channel_order: which to try first. Texts always need consent on file. Tasha: 'Nobody tells members where their claim is.'"
+  },
+  "hardship": {
+    "approved_by": "Card Services and Head of Operations (Grace Holloway)",
+    "_note": "Trigger: the member says they can't wait for the normal dates (for example rent due). No balance threshold: the brief gives none. The agent offers these people_only services by name and hands off.",
+    "offers": [
+      "early_provisional_credit",
+      "bridge_loan"
+    ]
+  },
+  "people_only": {
+    "approved_by": "Head of Operations (Grace Holloway) and Card Services",
+    "_note": "What only a person can do at this credit union. The agent uses it to route: this need, this queue, and offer it to the member by name. Analysts deciding claims is not listed: it is never offered, it just happens. 'say' is spoken to the member, so keep it short: two offers plus a question must fit in one turn. A service with requires_behavior disappears from the agent's instructions when that behavior is switched off.",
+    "services": [
+      {
+        "id": "early_provisional_credit",
+        "when": "member says they can't wait for the normal dates",
+        "say": "ask Card Services to credit you early; they usually answer within a business day",
+        "queue": "cards",
+        "requires_behavior": "hardship_offers"
+      },
+      {
+        "id": "bridge_loan",
+        "when": "member says they can't wait for the normal dates",
+        "say": "start a bridge loan up to $500, with a credit check, same day if approved",
+        "queue": "cards",
+        "max_amount": 500.0,
+        "requires_behavior": "hardship_offers"
+      },
+      {
+        "id": "remove_phone_wallet_device",
+        "when": "scam or account takeover, e.g. a phone wallet device the member didn't add",
+        "say": "remove the device and review your account security",
+        "queue": "cards"
+      },
+      {
+        "id": "block_merchant",
+        "when": "member wants future charges from one merchant stopped, e.g. a cancelled subscription",
+        "say": "stop future charges from that merchant",
+        "queue": "cards"
+      }
+    ]
+  },
+  "handoff": {
+    "approved_by": "Head of Operations (Grace Holloway)",
+    "reasons": {
+      "hardship": "cards",
+      "phone_wallet_or_account_takeover": "cards",
+      "stop_future_merchant_charges": "cards",
+      "verification_failed": "general",
+      "member_asks_for_person": "cards",
+      "agent_cannot_complete": "cards"
+    },
+    "language_queue": {
+      "es": "spanish"
+    },
+    "_note": "Transfers and callbacks are switched in behaviors. When both are on, the agent gives the wait and lets the member choose (a member gave up after 15 minutes on hold). Closed queue: callback. Every handoff has a reason from 'reasons', mapped to a queue. The note is JSON: the agent writes the fields in note_fields_from_agent; code adds member, card, claims, notice time and summary sent from the systems.",
+    "spanish_queue_closed": {
+      "_note": "Approved by Compliance (Owen Adeyemi) and Head of Operations (Grace Holloway), since it touches rule 8. The agent finishes everything it can first (file, lock); only the person part waits. When on: offer an English rep now or a Spanish callback when the Spanish queue opens, member chooses. When off: book the Spanish callback directly.",
+      "offer_english_rep": true
+    },
+    "note_fields_from_agent": [
+      "reason",
+      "why",
+      "do",
+      "told_member",
+      "open"
+    ]
+  },
+  "compliance": {
+    "approved_by": "Compliance (Owen Adeyemi)",
+    "never_say": [
+      "you made this purchase",
+      "this will probably be denied",
+      "you will get your money back",
+      "you are not liable",
+      "a family member did this"
+    ],
+    "_note": "Phrases the agent may never say. Enforced twice: in the prompt and by the reply check in code."
+  },
+  "behaviors": {
+    "approved_by": "Compliance (Owen Adeyemi)",
+    "file_claims": true,
+    "lock_card": true,
+    "reissue_card": true,
+    "withdraw_claims": true,
+    "send_texts": true,
+    "send_emails": true,
+    "transfers": true,
+    "callbacks": true,
+    "_note": "Compliance rule 9: each behavior can be switched off here. A config reload applies it, well inside the one hour compliance needs.",
+    "check_claim_status": true,
+    "resolve_non_disputes": true,
+    "hardship_offers": true
+  }
+}
