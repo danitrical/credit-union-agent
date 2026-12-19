@@ -1,0 +1,41 @@
+{
+  "timezone": "America/Chicago",
+  "queues": {
+    "cards": {
+      "hours": {
+        "mon-fri": [
+          "07:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "13:00"
+        ]
+      },
+      "wait_minutes": 12
+    },
+    "general": {
+      "hours": {
+        "mon-fri": [
+          "07:00",
+          "19:00"
+        ],
+        "sat": [
+          "09:00",
+          "13:00"
+        ]
+      },
+      "wait_minutes": 9
+    },
+    "spanish": {
+      "hours": {
+        "mon-fri": [
+          "08:00",
+          "17:00"
+        ]
+      },
+      "wait_minutes": 22
+    }
+  },
+  "note": "Wait times are what the queue system reports right now. Interviewers may change them."
+}

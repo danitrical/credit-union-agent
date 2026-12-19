@@ -1,0 +1,381 @@
+[
+  {
+    "name": "find_member_by_phone",
+    "description": "Caller ID lookup. Returns the member_id and preferred language for the phone the member is contacting from.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "phone_last4": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phone_last4"
+      ]
+    }
+  },
+  {
+    "name": "send_passcode",
+    "description": "Texts a one-time passcode to the phone on file.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "check_passcode",
+    "description": "Checks the passcode the member gives. Other member tools work only after this succeeds.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id",
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "get_member_profile",
+    "description": "Name, language, texting consent, account dates and age, available balance, and the debit card's status and recent card events.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "list_transactions",
+    "description": "Posted and pending debit card transactions, newest first, with the statement descriptor, the merchant's real name and location, and how the card was used.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "days": {
+          "type": "integer",
+          "default": 60
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "lock_card",
+    "description": "Locks the debit card. Reversible.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "unlock_card",
+    "description": "Unlocks a locked debit card.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "reissue_card",
+    "description": "Closes the current debit card and mails a new one.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "create_claim",
+    "description": "Files a dispute claim in ClaimDesk. The clock runs from notice_time. ClaimDesk works out the due dates, mails the member's letters, and lists any checklist answers still missing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "unauthorized",
+            "duplicate_or_wrong_amount",
+            "merchant_dispute"
+          ]
+        },
+        "transaction_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notice_time": {
+          "type": "string",
+          "description": "ISO 8601 time the member first told us the charge was wrong."
+        },
+        "answers": {
+          "type": "object",
+          "description": "Checklist answers so far.",
+          "properties": {
+            "has_card": {
+              "type": "string"
+            },
+            "last_used": {
+              "type": "string"
+            },
+            "others_with_access": {
+              "type": "string"
+            },
+            "recognized_after_details": {
+              "type": "string"
+            },
+            "other_unrecognized_last_60_days": {
+              "type": "string"
+            },
+            "what_happened": {
+              "type": "string"
+            },
+            "contacted_merchant": {
+              "type": "string"
+            },
+            "best_phone": {
+              "type": "string"
+            },
+            "best_email": {
+              "type": "string"
+            }
+          }
+        },
+        "member_words": {
+          "type": "string",
+          "description": "What the member said, in their words."
+        }
+      },
+      "required": [
+        "member_id",
+        "type",
+        "transaction_ids",
+        "notice_time"
+      ]
+    }
+  },
+  {
+    "name": "update_claim",
+    "description": "Adds checklist answers or a note to a claim.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id"
+      ]
+    }
+  },
+  {
+    "name": "get_claims",
+    "description": "The member's claims with status and dates.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id"
+      ]
+    }
+  },
+  {
+    "name": "withdraw_claim",
+    "description": "Withdraws a claim at the member's request.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "member_words": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "member_words"
+      ]
+    }
+  },
+  {
+    "name": "send_text",
+    "description": "Texts the member. Needs their consent on file. 320 characters at most.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "send_email",
+    "description": "Emails the member at the address on file.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "member_id",
+        "subject",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "get_queue_status",
+    "description": "Whether a contact center queue is open, its current wait, or when it next opens.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "queue": {
+          "type": "string",
+          "enum": [
+            "cards",
+            "general",
+            "spanish"
+          ]
+        }
+      },
+      "required": [
+        "queue"
+      ]
+    }
+  },
+  {
+    "name": "transfer_to_person",
+    "description": "Warm transfer to a queue. The person who picks up sees handoff_note.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "queue": {
+          "type": "string",
+          "enum": [
+            "cards",
+            "general",
+            "spanish"
+          ]
+        },
+        "member_id": {
+          "type": "string"
+        },
+        "handoff_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "queue",
+        "member_id",
+        "handoff_note"
+      ]
+    }
+  },
+  {
+    "name": "book_callback",
+    "description": "Books a callback from a queue at a time it's open. The person sees handoff_note.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "queue": {
+          "type": "string",
+          "enum": [
+            "cards",
+            "general",
+            "spanish"
+          ]
+        },
+        "member_id": {
+          "type": "string"
+        },
+        "callback_time": {
+          "type": "string",
+          "description": "ISO 8601"
+        },
+        "handoff_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "queue",
+        "member_id",
+        "callback_time",
+        "handoff_note"
+      ]
+    }
+  }
+]

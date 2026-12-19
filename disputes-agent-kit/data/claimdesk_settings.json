@@ -1,0 +1,24 @@
+{
+  "owner": "Card Services",
+  "auto_provisional_credit": {
+    "enabled": false,
+    "claim_types": [
+      "unauthorized"
+    ],
+    "max_amount": 0,
+    "min_account_age_days": 0,
+    "comment": "When enabled, ClaimDesk posts provisional credit the moment a matching claim is filed. Card Services sets this under a written policy that compliance approves."
+  },
+  "requires_written_confirmation": {
+    "enabled": false,
+    "over_amount": 0
+  },
+  "holidays": [
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01"
+  ]
+}

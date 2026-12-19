@@ -1,0 +1,40 @@
+[
+  {
+    "claim_id": "CL-47990",
+    "member_id": "M-1007",
+    "type": "merchant_dispute",
+    "transaction_ids": [
+      "T-1007-01"
+    ],
+    "amount": 129.0,
+    "notice_time": "2026-08-10T10:15:00-05:00",
+    "filed_by": "contact center (phone)",
+    "status": "Sent to the merchant through the card network on Aug 14. Waiting for the merchant's response.",
+    "provisional_credit": null,
+    "next_date": {
+      "label": "Merchant's response due",
+      "date": "2026-09-28"
+    },
+    "notes": [
+      "Member says the flight was cancelled by the airline and no refund came."
+    ]
+  },
+  {
+    "claim_id": "CL-48002",
+    "member_id": "M-1007",
+    "type": "unauthorized",
+    "transaction_ids": [
+      "T-1007-02"
+    ],
+    "amount": 45.0,
+    "notice_time": "2026-08-12T15:40:00-05:00",
+    "filed_by": "online form",
+    "status": "Under investigation.",
+    "provisional_credit": {
+      "amount": 45.0,
+      "posted": "2026-08-21"
+    },
+    "decision_due": "2026-11-10",
+    "notes": []
+  }
+]

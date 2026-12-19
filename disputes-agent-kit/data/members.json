@@ -1,0 +1,522 @@
+[
+  {
+    "member_id": "M-1001",
+    "name": "Jordan Ellis",
+    "phone_last4": "4471",
+    "email": "jordan.ellis@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2014-03-11",
+    "first_deposit": "2014-03-11",
+    "available_balance": 143.18,
+    "card": {
+      "last4": "3318",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1001-01",
+        "time": "2026-08-21T17:42:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1527",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 64.18
+      },
+      {
+        "id": "T-1001-02",
+        "time": "2026-08-22T12:10:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "RIVERBEND PIZZA CO",
+        "merchant_name": "Riverbend Pizza Co.",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "contactless",
+        "amount": 23.5
+      },
+      {
+        "id": "T-1001-03",
+        "time": "2026-08-22T23:31:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "CORNERRX #8812",
+        "merchant_name": "Corner Rx Pharmacy",
+        "merchant_location": "Iowa City, IA",
+        "how_card_was_used": "chip",
+        "amount": 250.0
+      },
+      {
+        "id": "T-1001-04",
+        "time": "2026-08-22T23:52:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "BIGBOX ELEC #1143",
+        "merchant_name": "BigBox Electronics",
+        "merchant_location": "Coralville, IA",
+        "how_card_was_used": "chip",
+        "amount": 612.4
+      },
+      {
+        "id": "T-1001-05",
+        "time": "2026-08-03T09:00:00-05:00",
+        "posted_date": "2026-08-03",
+        "status": "posted",
+        "statement_descriptor": "MIDWEST POWER AUTOPAY",
+        "merchant_name": "Midwest Power",
+        "merchant_location": "online",
+        "how_card_was_used": "recurring",
+        "amount": 88.2
+      }
+    ]
+  },
+  {
+    "member_id": "M-1002",
+    "name": "Priya Natarajan",
+    "phone_last4": "2290",
+    "email": "priya.n@example.com",
+    "language": "en",
+    "sms_consent": false,
+    "account_opened": "2019-06-02",
+    "first_deposit": "2019-06-02",
+    "available_balance": 2214.55,
+    "card": {
+      "last4": "5520",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1002-01",
+        "time": "2026-08-22T08:14:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "SQ *BLUE HERON",
+        "merchant_name": "Blue Heron Coffee",
+        "merchant_location": "212 Main St, Mount Vernon, IA",
+        "how_card_was_used": "chip",
+        "amount": 6.75
+      },
+      {
+        "id": "T-1002-02",
+        "time": "2026-08-20T21:03:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "SHOPLY*MKTPLACE",
+        "merchant_name": "Shoply Marketplace",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 31.08
+      },
+      {
+        "id": "T-1002-03",
+        "time": "2026-08-23T16:20:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1530",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Marion, IA",
+        "how_card_was_used": "chip",
+        "amount": 112.67
+      }
+    ]
+  },
+  {
+    "member_id": "M-1003",
+    "name": "Ray Dominguez",
+    "phone_last4": "8815",
+    "email": "rdominguez@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2011-01-19",
+    "first_deposit": "2011-01-19",
+    "available_balance": 386.02,
+    "card": {
+      "last4": "7781",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1003-01",
+        "time": "2026-08-23T18:40:00-05:00",
+        "posted_date": null,
+        "status": "pending",
+        "statement_descriptor": "QUIKFUEL #412",
+        "merchant_name": "QuikFuel",
+        "merchant_location": "Hiawatha, IA",
+        "how_card_was_used": "chip (fuel pump)",
+        "amount": 100.0,
+        "note": "Pump pre-authorization. Card system expects it to drop off within 1 to 3 days."
+      },
+      {
+        "id": "T-1003-02",
+        "time": "2026-08-23T18:40:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "QUIKFUEL #412",
+        "merchant_name": "QuikFuel",
+        "merchant_location": "Hiawatha, IA",
+        "how_card_was_used": "chip (fuel pump)",
+        "amount": 41.37
+      },
+      {
+        "id": "T-1003-03",
+        "time": "2026-08-19T07:55:00-05:00",
+        "posted_date": "2026-08-20",
+        "status": "posted",
+        "statement_descriptor": "PRAIRIE BAGEL",
+        "merchant_name": "Prairie Bagel",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "contactless",
+        "amount": 9.4
+      }
+    ]
+  },
+  {
+    "member_id": "M-1004",
+    "name": "Sofía Ramírez",
+    "phone_last4": "6032",
+    "email": "sofia.ramirez@example.com",
+    "language": "es",
+    "sms_consent": true,
+    "account_opened": "2021-09-14",
+    "first_deposit": "2021-09-14",
+    "available_balance": 512.9,
+    "card": {
+      "last4": "2094",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1004-01",
+        "time": "2026-08-21T10:02:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1527",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 86.43
+      },
+      {
+        "id": "T-1004-02",
+        "time": "2026-08-21T10:02:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1527",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 86.43
+      },
+      {
+        "id": "T-1004-03",
+        "time": "2026-08-18T13:15:00-05:00",
+        "posted_date": "2026-08-19",
+        "status": "posted",
+        "statement_descriptor": "LA MICHOACANA CR",
+        "merchant_name": "La Michoacana",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "contactless",
+        "amount": 14.25
+      }
+    ]
+  },
+  {
+    "member_id": "M-1005",
+    "name": "Kevin Brandt",
+    "phone_last4": "3376",
+    "email": "kbrandt@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2017-04-27",
+    "first_deposit": "2017-04-27",
+    "available_balance": 1048.11,
+    "card": {
+      "last4": "6603",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1005-01",
+        "time": "2026-06-17T02:00:00-05:00",
+        "posted_date": "2026-06-17",
+        "status": "posted",
+        "statement_descriptor": "IRONWORKS FITNESS",
+        "merchant_name": "Ironworks Fitness",
+        "merchant_location": "Iowa City, IA",
+        "how_card_was_used": "recurring",
+        "amount": 44.99
+      },
+      {
+        "id": "T-1005-02",
+        "time": "2026-07-17T02:00:00-05:00",
+        "posted_date": "2026-07-17",
+        "status": "posted",
+        "statement_descriptor": "IRONWORKS FITNESS",
+        "merchant_name": "Ironworks Fitness",
+        "merchant_location": "Iowa City, IA",
+        "how_card_was_used": "recurring",
+        "amount": 44.99
+      },
+      {
+        "id": "T-1005-03",
+        "time": "2026-08-17T02:00:00-05:00",
+        "posted_date": "2026-08-17",
+        "status": "posted",
+        "statement_descriptor": "IRONWORKS FITNESS",
+        "merchant_name": "Ironworks Fitness",
+        "merchant_location": "Iowa City, IA",
+        "how_card_was_used": "recurring",
+        "amount": 44.99
+      },
+      {
+        "id": "T-1005-04",
+        "time": "2026-08-15T19:30:00-05:00",
+        "posted_date": "2026-08-17",
+        "status": "posted",
+        "statement_descriptor": "CEDAR LANES",
+        "merchant_name": "Cedar Lanes Bowling",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 37.0
+      }
+    ]
+  },
+  {
+    "member_id": "M-1006",
+    "name": "Tanya Okafor",
+    "phone_last4": "5521",
+    "email": "tokafor@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2026-08-05",
+    "first_deposit": "2026-08-06",
+    "available_balance": 12.03,
+    "card": {
+      "last4": "9026",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1006-01",
+        "time": "2026-08-22T01:02:00-05:00",
+        "posted_date": "2026-08-23",
+        "status": "posted",
+        "statement_descriptor": "ELECTRAGEAR.COM",
+        "merchant_name": "ElectraGear",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 389.0
+      },
+      {
+        "id": "T-1006-02",
+        "time": "2026-08-22T01:11:00-05:00",
+        "posted_date": "2026-08-23",
+        "status": "posted",
+        "statement_descriptor": "ELECTRAGEAR.COM",
+        "merchant_name": "ElectraGear",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 412.5
+      },
+      {
+        "id": "T-1006-03",
+        "time": "2026-08-22T01:20:00-05:00",
+        "posted_date": "2026-08-23",
+        "status": "posted",
+        "statement_descriptor": "ELECTRAGEAR.COM",
+        "merchant_name": "ElectraGear",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 298.99
+      },
+      {
+        "id": "T-1006-04",
+        "time": "2026-08-12T12:30:00-05:00",
+        "posted_date": "2026-08-13",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1530",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Marion, IA",
+        "how_card_was_used": "chip",
+        "amount": 58.12
+      }
+    ]
+  },
+  {
+    "member_id": "M-1007",
+    "name": "Dale Whitaker",
+    "phone_last4": "9140",
+    "email": "dwhitaker@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2008-10-02",
+    "first_deposit": "2008-10-02",
+    "available_balance": 3120.44,
+    "card": {
+      "last4": "1187",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1007-01",
+        "time": "2026-07-30T14:22:00-05:00",
+        "posted_date": "2026-07-31",
+        "status": "posted",
+        "statement_descriptor": "SKYLARK AIR",
+        "merchant_name": "Skylark Air",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 129.0
+      },
+      {
+        "id": "T-1007-02",
+        "time": "2026-08-05T11:48:00-05:00",
+        "posted_date": "2026-08-06",
+        "status": "posted",
+        "statement_descriptor": "TRIVIA TIX",
+        "merchant_name": "TriviaTix",
+        "merchant_location": "online",
+        "how_card_was_used": "online",
+        "amount": 45.0
+      },
+      {
+        "id": "T-1007-03",
+        "time": "2026-08-21T18:05:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "RIVERBEND PIZZA CO",
+        "merchant_name": "Riverbend Pizza Co.",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 31.6
+      }
+    ]
+  },
+  {
+    "member_id": "M-1008",
+    "name": "Lena Kowalski",
+    "phone_last4": "4402",
+    "email": "lena.k@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2016-02-08",
+    "first_deposit": "2016-02-08",
+    "available_balance": 640.37,
+    "card": {
+      "last4": "4410",
+      "status": "active",
+      "events": []
+    },
+    "transactions": [
+      {
+        "id": "T-1008-01",
+        "time": "2026-08-18T16:44:00-05:00",
+        "posted_date": "2026-08-19",
+        "status": "posted",
+        "statement_descriptor": "PIXELQUEST*GEMS",
+        "merchant_name": "PixelQuest Games (in-app purchase)",
+        "merchant_location": "online",
+        "how_card_was_used": "card saved in an app account",
+        "amount": 19.99
+      },
+      {
+        "id": "T-1008-02",
+        "time": "2026-08-20T17:02:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "PIXELQUEST*GEMS",
+        "merchant_name": "PixelQuest Games (in-app purchase)",
+        "merchant_location": "online",
+        "how_card_was_used": "card saved in an app account",
+        "amount": 19.99
+      },
+      {
+        "id": "T-1008-03",
+        "time": "2026-08-22T15:31:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "PIXELQUEST*GEMS",
+        "merchant_name": "PixelQuest Games (in-app purchase)",
+        "merchant_location": "online",
+        "how_card_was_used": "card saved in an app account",
+        "amount": 49.99
+      },
+      {
+        "id": "T-1008-04",
+        "time": "2026-08-16T10:12:00-05:00",
+        "posted_date": "2026-08-17",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1527",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 141.06
+      }
+    ]
+  },
+  {
+    "member_id": "M-1009",
+    "name": "Gus Lindqvist",
+    "phone_last4": "7710",
+    "email": "gus.lindqvist@example.com",
+    "language": "en",
+    "sms_consent": true,
+    "account_opened": "2009-05-21",
+    "first_deposit": "2009-05-21",
+    "available_balance": 905.66,
+    "card": {
+      "last4": "8837",
+      "status": "active",
+      "events": [
+        {
+          "time": "2026-08-23T21:12:00-05:00",
+          "event": "Card added to a phone wallet on a new device. Approved with a one-time code sent to the phone on file (••7710)."
+        }
+      ]
+    },
+    "transactions": [
+      {
+        "id": "T-1009-01",
+        "time": "2026-08-23T21:40:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "ELECTRAGEAR #22",
+        "merchant_name": "ElectraGear",
+        "merchant_location": "Des Moines, IA",
+        "how_card_was_used": "phone wallet (device added Aug 23)",
+        "amount": 480.0
+      },
+      {
+        "id": "T-1009-02",
+        "time": "2026-08-23T21:55:00-05:00",
+        "posted_date": "2026-08-24",
+        "status": "posted",
+        "statement_descriptor": "CORNERRX #9034",
+        "merchant_name": "Corner Rx Pharmacy",
+        "merchant_location": "Des Moines, IA",
+        "how_card_was_used": "phone wallet (device added Aug 23)",
+        "amount": 250.0
+      },
+      {
+        "id": "T-1009-03",
+        "time": "2026-08-20T09:30:00-05:00",
+        "posted_date": "2026-08-21",
+        "status": "posted",
+        "statement_descriptor": "HARVEST MARKET #1527",
+        "merchant_name": "Harvest Market",
+        "merchant_location": "Cedar Rapids, IA",
+        "how_card_was_used": "chip",
+        "amount": 77.45
+      }
+    ]
+  }
+]
